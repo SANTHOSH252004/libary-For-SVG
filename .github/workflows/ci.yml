@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+      
+      - name: Install dependencies
+        run: bun install
+      
+      - name: Generate icons
+        run: bun run generate
+      
+      - name: Build library
+        run: bun run build
+      
+      - name: Build preview
+        working-directory: packages/preview
+        run: bun run build
+      
+      - name: Check bundle size
+        working-directory: packages/library
+        run: |
+          SIZE=$(stat -f%z dist/index.js 2>/dev/null || stat -c%s dist/index.js)
+          echo "Bundle size: $SIZE bytes"
+          echo "Bundle size: $(($SIZE / 1024)) KB"

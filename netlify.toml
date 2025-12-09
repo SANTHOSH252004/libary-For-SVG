@@ -1,0 +1,13 @@
+# Netlify Configuration
+[build]
+  base = "packages/preview"
+  publish = "dist"
+  command = "bun install && bun run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,38 +1,19 @@
 {
-  "name": "@santhosh2004/my-icons-lib",
-  "version": "1.0.14",
-  "main": "dist/icons/index.js",
-  "module": "dist/icons/index.esm.js",
-  "types": "dist/icons/index.d.ts",
-  "files": [
-    "dist"
+  "name": "libary-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/library",
+    "packages/preview"
   ],
   "scripts": {
-    "icons": "node scripts/generate-icons.mjs",
-    "metadata": "node scripts/generate-metadata.mjs",
-    "build": "npm run icons && npm run metadata && rollup -c",
-    "prepare": "npm run build"
-  },
-  "peerDependencies": {
-    "react": "^18.3.1"
+    "build": "bun run --filter '@berry/icon-library' build",
+    "preview": "bun run --filter '@libary/svg-preview' dev",
+    "generate": "bun run --filter '@berry/icon-library' generate",
+    "dev": "bun run --filter '@libary/svg-preview' dev"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^25.0.0",
-    "@rollup/plugin-node-resolve": "^15.0.0",
-    "@rollup/plugin-typescript": "^11.0.0",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "fast-glob": "^3.2.7",
-    "fs-extra": "^11.0.0",
-    "rollup": "^3.0.0",
-    "tslib": "^2.8.1",
-    "typescript": "^5.0.0"
-  },
-  "exports": {
-    ".": {
-      "import": "./dist/icons/index.esm.js",
-      "require": "./dist/icons/index.js",
-      "types": "./dist/icons/index.d.ts"
-    }
+    "typescript": "^5.0.0",
+    "bun-types": "latest"
   }
 }

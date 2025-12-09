@@ -1,0 +1,18 @@
+# .npmignore for @berry/icon-library
+
+# Source files
+src/
+scripts/
+__generated__/
+icons/
+
+# Config files
+tsconfig.json
+bunfig.toml
+
+# Development
+*.log
+.DS_Store
+node_modules/
+
+# Only include dist in the package

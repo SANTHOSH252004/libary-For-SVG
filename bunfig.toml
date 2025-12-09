@@ -1,0 +1,10 @@
+[install]
+# Auto install peer dependencies
+auto = "auto"
+
+[run]
+# Prefer local binaries
+bun = true
+
+[test]
+preload = []

@@ -1,0 +1,53 @@
+{
+  "name": "@santhosh2004/berry-icon-library",
+  "version": "1.0.0",
+  "description": "Beautiful React SVG icon library with 20+ customizable icons",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.js.map",
+    "dist/index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "generate": "bun run scripts/generate-icons.ts",
+    "build": "bun run generate && bun build src/index.ts --outdir dist --format esm --target browser --sourcemap && bunx tsc --emitDeclarationOnly && bun run scripts/flatten-types.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "react",
+    "icons",
+    "svg",
+    "components",
+    "ui",
+    "berry",
+    "icon-library"
+  ],
+  "author": "SANTHOSH252004",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SANTHOSH252004/libary-For-SVG.git",
+    "directory": "packages/library"
+  },
+  "bugs": {
+    "url": "https://github.com/SANTHOSH252004/libary-For-SVG/issues"
+  },
+  "homepage": "https://berry-icons.netlify.app",
+  "peerDependencies": {
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "typescript": "^5.0.0"
+  }
+}
